@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arsip Persuratan — FKIK UIN Alauddin Makassar</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#F4F6F4;color:#1a1a1a;min-height:100vh}
+a{text-decoration:none}
+
+/* HEADER */
+.header{background:#1B5E20;padding:14px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.logo-box{width:44px;height:44px;background:white;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.logo-box img{width:38px;height:38px;object-fit:contain}
+.logo-init{font-size:9px;font-weight:700;color:#1B5E20;text-align:center;line-height:1.2}
+.header-text h1{font-size:14px;font-weight:600;color:white}
+.header-text p{font-size:11px;color:rgba(255,255,255,0.72);margin-top:1px}
+.back-btn{background:rgba(255,255,255,0.15);border:none;border-radius:8px;color:white;cursor:pointer;padding:6px 11px;font-size:12px;display:none;align-items:center;gap:5px;margin-right:4px;flex-shrink:0}
+.back-btn:hover{background:rgba(255,255,255,0.25)}
+.back-btn.show{display:flex}
+.gold-bar{height:4px;background:#F9A825}
+
+/* LAYOUT */
+.container{max-width:960px;margin:0 auto;padding:20px 16px}
+
+/* HOME */
+.greeting{font-size:12px;color:#555;margin-bottom:14px}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+.menu-card{background:white;border:1px solid #e0e0e0;border-radius:12px;padding:20px 16px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;transition:box-shadow 0.15s,transform 0.1s;user-select:none}
+.menu-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.10);transform:translateY(-2px)}
+.menu-card:active{transform:scale(0.97)}
+.menu-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.menu-label{font-size:14px;font-weight:600;color:#1a1a1a}
+.menu-count{font-size:12px;color:#777}
+.ic-m{background:#E8F5E9;color:#1B5E20}
+.ic-k{background:#E3F2FD;color:#1565C0}
+.ic-s{background:#FFF3E0;color:#E65100}
+.ic-o{background:#F3E5F5;color:#6A1B9A}
+
+.recent-label{font-size:11px;font-weight:600;color:#888;letter-spacing:0.06em;margin-bottom:8px}
+.recent-list{display:flex;flex-direction:column;gap:6px}
+.recent-item{background:white;border:1px solid #eee;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:background 0.1s}
+.recent-item:hover{background:#F1F8E9}
+.ri-body{flex:1;min-width:0}
+.ri-title{font-size:13px;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri-meta{font-size:11px;color:#777;margin-top:2px}
+.ri-date{font-size:11px;color:#999;flex-shrink:0}
+
+/* BADGES */
+.badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0}
+.bm{background:#E8F5E9;color:#1B5E20}
+.bk{background:#E3F2FD;color:#1565C0}
+.bs{background:#FFF3E0;color:#E65100}
+.bo{background:#F3E5F5;color:#6A1B9A}
+.b-baru{background:#E8F5E9;color:#1B5E20}
+.b-proses{background:#FFF3E0;color:#E65100}
+.b-selesai{background:#E3F2FD;color:#1565C0}
+
+/* LIST PAGE */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-bottom:16px}
+.stat{background:white;border:1px solid #eee;border-radius:10px;padding:10px 14px}
+.stat-val{font-size:22px;font-weight:700;color:#1B5E20}
+.stat-lbl{font-size:11px;color:#777;margin-top:2px}
+
+.toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.sw{flex:1;min-width:150px;position:relative}
+.sw i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#aaa;font-size:16px;pointer-events:none}
+.sw input{width:100%;padding:8px 10px 8px 32px;font-size:13px;border:1px solid #ddd;border-radius:8px;outline:none;background:white}
+.sw input:focus{border-color:#1B5E20}
+.fsel{font-size:12px;padding:7px 10px;border-radius:8px;border:1px solid #ddd;background:white;color:#333;cursor:pointer}
+.btn-add{background:#1B5E20;color:white;border:none;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;font-weight:500}
+.btn-add:hover{background:#2E7D32}
+
+.tbl-card{background:white;border:1px solid #e0e0e0;border-radius:12px;overflow:hidden}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead{background:#1B5E20}
+th{color:white;padding:10px 12px;text-align:left;font-weight:600;font-size:11px;white-space:nowrap;border-right:1px solid rgba(255,255,255,0.12)}
+th:last-child{border-right:none}
+td{padding:9px 12px;border-bottom:1px solid #f0f0f0;color:#1a1a1a;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#FAFAFA}
+tr:hover td{background:#F1F8E9;cursor:pointer}
+.cell-clip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.link-a{color:#1565C0;font-size:12px;display:inline-flex;align-items:center;gap:3px}
+.link-a:hover{text-decoration:underline}
+.del-btn{background:none;border:none;color:#bbb;cursor:pointer;font-size:16px;padding:4px;border-radius:4px;transition:color 0.1s}
+.del-btn:hover{color:#C62828}
+.no-col{width:36px;text-align:center;color:#aaa;font-size:12px}
+.empty-row td{text-align:center;padding:32px;color:#aaa;font-size:13px}
+
+.pg{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-top:1px solid #f0f0f0;font-size:12px;color:#888}
+.pg-btns{display:flex;gap:4px}
+.pg-btn{background:white;border:1px solid #ddd;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;color:#333}
+.pg-btn.act{background:#1B5E20;color:white;border-color:#1B5E20}
+.pg-btn:hover:not(.act){background:#f5f5f5}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.modal{background:white;border-radius:16px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto}
+.modal h3{font-size:15px;font-weight:600;color:#1a1a1a;margin-bottom:16px;display:flex;align-items:center;gap:7px}
+.fg{margin-bottom:11px}
+.fg label{display:block;font-size:11px;font-weight:600;color:#555;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.04em}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 10px;font-size:13px;border:1px solid #ddd;border-radius:8px;outline:none;font-family:inherit}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#1B5E20}
+.fg textarea{height:65px;resize:vertical}
+.mf{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.btn-cancel{background:white;border:1px solid #ddd;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;color:#333}
+.btn-save{background:#1B5E20;color:white;border:none;border-radius:8px;padding:8px 16px;font-size:13px;cursor:pointer;font-weight:600}
+.btn-save:hover{background:#2E7D32}
+
+/* SHEETS INFO BANNER */
+.banner{background:#E8F5E9;border:1px solid #A5D6A7;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#2E7D32;display:flex;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <button class="back-btn" id="back-btn" onclick="goHome()">
+    <i class="ti ti-arrow-left"></i> Kembali
+  </button>
+  <div class="logo-box">
+    <div class="logo-init">UIN<br>UINAM</div>
+  </div>
+  <div class="header-text">
+    <h1 id="hdr-title">Sistem Arsip Persuratan</h1>
+    <p>Fakultas Kedokteran dan Ilmu Kesehatan — UIN Alauddin Makassar</p>
+  </div>
+</div>
+<div class="gold-bar"></div>
+
+<div class="container" id="app"></div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<script>
+const SHEETS_URL = {
+  masuk:  '',
+  keluar: '',
+  sk:     '',
+  mou:    ''
+};
+
+const DB = {
+  masuk:[
+    {id:1,nomor:'001/UN.06/TU/2025',tanggal:'2025-01-08',asal:'Kemenkes RI',perihal:'Undangan Rakernas Kesehatan 2025',status:'Selesai',link:'https://drive.google.com'},
+    {id:2,nomor:'012/UN.06/KP/2025',tanggal:'2025-01-15',asal:'RS Wahidin Sudirohusodo',perihal:'Permohonan Lahan Praktik Mahasiswa Kedokteran',status:'Selesai',link:''},
+    {id:3,nomor:'025/FK-UH/II/2025',tanggal:'2025-02-03',asal:'FK Universitas Hasanuddin',perihal:'Undangan Seminar Nasional Biomedik',status:'Selesai',link:'https://drive.google.com'},
+    {id:4,nomor:'031/BPOM/II/2025',tanggal:'2025-02-17',asal:'BPOM Sulawesi Selatan',perihal:'Pemberitahuan Inspeksi Laboratorium Farmasi',status:'Diproses',link:''},
+    {id:5,nomor:'044/RSUD-LB/III/2025',tanggal:'2025-03-05',asal:'RSUD Labuang Baji',perihal:'Konfirmasi Perpanjangan MOU Praktik Klinik',status:'Diproses',link:'https://drive.google.com'},
+    {id:6,nomor:'089/PPNI/IV/2025',tanggal:'2025-04-18',asal:'DPW PPNI Sulsel',perihal:'Permohonan Narasumber Workshop Keperawatan',status:'Baru',link:''},
+    {id:7,nomor:'101/RSIA-F/V/2025',tanggal:'2025-05-06',asal:'RSIA Fatimah Makassar',perihal:'Penawaran Kerja Sama Penelitian Kebidanan',status:'Baru',link:'https://drive.google.com'},
+    {id:8,nomor:'128/UN.06/VI/2025',tanggal:'2025-06-10',asal:'Rektorat UIN Alauddin',perihal:'Permintaan Laporan Kinerja Semester I',status:'Baru',link:''},
+  ],
+  keluar:[
+    {id:1,nomor:'001/FKIK/TU/I/2025',tanggal:'2025-01-10',tujuan:'Dekan FK Unhas',perihal:'Undangan Seminar Bersama',link:'https://drive.google.com'},
+    {id:2,nomor:'015/FKIK/KP/I/2025',tanggal:'2025-01-22',tujuan:'Direktur RS Bhayangkara',perihal:'Permohonan Lahan Praktik Klinik',link:'https://drive.google.com'},
+    {id:3,nomor:'028/FKIK/II/2025',tanggal:'2025-02-08',tujuan:'Kepala Dinkes Sulsel',perihal:'Pengiriman Data Lulusan Kesehatan 2024',link:''},
+    {id:4,nomor:'043/FKIK/III/2025',tanggal:'2025-03-01',tujuan:'Rektor UIN Alauddin',perihal:'Laporan Akreditasi Prodi Kedokteran',link:'https://drive.google.com'},
+    {id:5,nomor:'067/FKIK/IV/2025',tanggal:'2025-04-14',tujuan:'Direktur RSUD Labuang Baji',perihal:'Perpanjangan Kerja Sama MOU',link:''},
+    {id:6,nomor:'091/FKIK/V/2025',tanggal:'2025-05-20',tujuan:'Ketua IDI Wilayah Sulsel',perihal:'Konfirmasi Narasumber Seminar',link:'https://drive.google.com'},
+  ],
+  sk:[
+    {id:1,nomor:'SK-001/FKIK/I/2025',tanggal:'2025-01-05',perihal:'SK Dekan tentang Panitia Ujian Komprehensif',tentang:'Penetapan Panitia Ujian',link:'https://drive.google.com'},
+    {id:2,nomor:'SK-012/FKIK/II/2025',tanggal:'2025-02-12',perihal:'SK Pembentukan Tim Akreditasi Prodi Keperawatan',tentang:'Tim Akreditasi',link:'https://drive.google.com'},
+    {id:3,nomor:'SK-021/FKIK/III/2025',tanggal:'2025-03-18',perihal:'SK Penetapan Pembimbing Akademik Mahasiswa Baru',tentang:'Pembimbing Akademik',link:''},
+    {id:4,nomor:'SK-034/FKIK/IV/2025',tanggal:'2025-04-25',perihal:'SK Panitia Dies Natalis FKIK ke-15',tentang:'Panitia Dies Natalis',link:'https://drive.google.com'},
+  ],
+  mou:[
+    {id:1,nomor:'MOU-001/FKIK/2025',tanggal:'2025-01-20',pihak:'RSUD Labuang Baji Makassar',perihal:'Kerja Sama Pendidikan Praktik Klinik',berlaku:'2025–2028',link:'https://drive.google.com'},
+    {id:2,nomor:'MOU-002/FKIK/2025',tanggal:'2025-02-15',pihak:'Puskesmas Mamajang',perihal:'Praktik Komunitas Mahasiswa Kesehatan Masyarakat',berlaku:'2025–2027',link:''},
+    {id:3,nomor:'MOU-003/FKIK/2025',tanggal:'2025-03-10',pihak:'RS Islam Faisal Makassar',perihal:'Kerja Sama Penelitian dan Pengabdian Masyarakat',berlaku:'2025–2028',link:''},
+    {id:4,nomor:'MOU-004/FKIK/2025',tanggal:'2025-05-05',pihak:'Apotek Kimia Farma Makassar',perihal:'Praktik Kerja Lapangan Mahasiswa Farmasi',berlaku:'2025–2026',link:'https://drive.google.com'},
+  ]
+};
+let nextId={masuk:9,keluar:7,sk:5,mou:5};
+let cur='home', sec='', pg=1, q='', fst='';
+const PER=8;
+
+function fmt(d){if(!d)return'—';const p=d.split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:d}
+
+function goHome(){cur='home';pg=1;q='';fst='';render()}
+function openSec(s){cur='list';sec=s;pg=1;q='';fst='';render()}
+
+const SEC_LABEL={masuk:'Surat Masuk',keluar:'Surat Keluar',sk:'Surat Keputusan',mou:'MOU'};
+const SEC_ICON={masuk:'ti-mail-opened',keluar:'ti-send',sk:'ti-certificate',mou:'ti-file-text'};
+
+function render(){
+  const hdr=document.getElementById('hdr-title');
+  const bb=document.getElementById('back-btn');
+  const app=document.getElementById('app');
+  if(cur==='home'){
+    bb.classList.remove('show');
+    hdr.innerHTML='<i class="ti ti-archive" style="margin-right:6px;font-size:13px"></i>Sistem Arsip Persuratan';
+    app.innerHTML=renderHome();
+  } else {
+    bb.classList.add('show');
+    hdr.innerHTML=`<i class="ti ${SEC_ICON[sec]}" style="margin-right:6px;font-size:13px"></i>${SEC_LABEL[sec]}`;
+    app.innerHTML=renderList();
+  }
+}
+
+function renderHome(){
+  const recent=[
+    ...DB.masuk.slice(-2).map(r=>({b:'Masuk',bc:'bm',title:r.perihal,meta:'Dari: '+r.asal,date:fmt(r.tanggal),s:'masuk'})),
+    ...DB.keluar.slice(-2).map(r=>({b:'Keluar',bc:'bk',title:r.perihal,meta:'Kepada: '+r.tujuan,date:fmt(r.tanggal),s:'keluar'})),
+    ...DB.sk.slice(-1).map(r=>({b:'SK',bc:'bs',title:r.perihal,meta:r.tentang,date:fmt(r.tanggal),s:'sk'})),
+    ...DB.mou.slice(-1).map(r=>({b:'MOU',bc:'bo',title:r.perihal,meta:r.pihak,date:fmt(r.tanggal),s:'mou'})),
+  ].slice(0,5);
+
+  return`
+  <p class="greeting">Selamat datang. Pilih jenis arsip untuk mulai mengelola data persuratan FKIK.</p>
+  <div class="home-grid">
+    <div class="menu-card" onclick="openSec('masuk')">
+      <div class="menu-icon ic-m"><i class="ti ti-mail-opened"></i></div>
+      <div class="menu-label">Surat Masuk</div>
+      <div class="menu-count">${DB.masuk.length} surat</div>
+    </div>
+    <div class="menu-card" onclick="openSec('keluar')">
+      <div class="menu-icon ic-k"><i class="ti ti-send"></i></div>
+      <div class="menu-label">Surat Keluar</div>
+      <div class="menu-count">${DB.keluar.length} surat</div>
+    </div>
+    <div class="menu-card" onclick="openSec('sk')">
+      <div class="menu-icon ic-s"><i class="ti ti-certificate"></i></div>
+      <div class="menu-label">Surat Keputusan</div>
+      <div class="menu-count">${DB.sk.length} SK</div>
+    </div>
+    <div class="menu-card" onclick="openSec('mou')">
+      <div class="menu-icon ic-o"><i class="ti ti-file-text"></i></div>
+      <div class="menu-label">MOU</div>
+      <div class="menu-count">${DB.mou.length} dokumen</div>
+    </div>
+  </div>
+  <p class="recent-label">ARSIP TERBARU</p>
+  <div class="recent-list">
+    ${recent.map(r=>`
+    <div class="recent-item" onclick="openSec('${r.s}')">
+      <span class="badge ${r.bc}">${r.b}</span>
+      <div class="ri-body">
+        <div class="ri-title">${r.title}</div>
+        <div class="ri-meta">${r.meta}</div>
+      </div>
+      <div class="ri-date">${r.date}</div>
+    </div>`).join('')}
+  </div>`;
+}
+
+function getFiltered(){
+  return DB[sec].filter(r=>{
+    const txt=Object.values(r).join(' ').toLowerCase();
+    return(!q||txt.includes(q.toLowerCase()))&&(!fst||r.status===fst);
+  });
+}
+
+function renderList(){
+  const rows=getFiltered();
+  const total=rows.length;
+  const pages=Math.max(1,Math.ceil(total/PER));
+  if(pg>pages)pg=pages;
+  const slice=rows.slice((pg-1)*PER,pg*PER);
+
+  const hasSheets=SHEETS_URL[sec]&&SHEETS_URL[sec].length>0;
+  const banner=hasSheets
+    ?`<div class="banner"><i class="ti ti-table" style="font-size:16px"></i>Data terhubung ke Google Sheets — otomatis sinkron.</div>`
+    :`<div class="banner" style="background:#FFF8E1;border-color:#FFE082;color:#795548"><i class="ti ti-info-circle" style="font-size:16px"></i>Mode demo — data placeholder. Hubungkan ke Google Sheets untuk data nyata.</div>`;
+
+  let statsHtml='';
+  if(sec==='masuk'){
+    statsHtml=`<div class="stats">
+      <div class="stat"><div class="stat-val">${DB.masuk.length}</div><div class="stat-lbl">Total</div></div>
+      <div class="stat"><div class="stat-val">${DB.masuk.filter(r=>r.status==='Baru').length}</div><div class="stat-lbl">Baru</div></div>
+      <div class="stat"><div class="stat-val">${DB.masuk.filter(r=>r.status==='Diproses').length}</div><div class="stat-lbl">Diproses</div></div>
+      <div class="stat"><div class="stat-val">${DB.masuk.filter(r=>r.status==='Selesai').length}</div><div class="stat-lbl">Selesai</div></div>
+    </div>`;
+  } else {
+    statsHtml=`<div class="stats"><div class="stat"><div class="stat-val">${DB[sec].length}</div><div class="stat-lbl">Total ${SEC_LABEL[sec]}</div></div></div>`;
+  }
+
+  const filterHtml=sec==='masuk'
+    ?`<select class="fsel" id="fs" onchange="fst=this.value;pg=1;render()">
+        <option value="">Semua status</option>
+        <option ${fst==='Baru'?'selected':''}>Baru</option>
+        <option ${fst==='Diproses'?'selected':''}>Diproses</option>
+        <option ${fst==='Selesai'?'selected':''}>Selesai</option>
+      </select>` : '';
+
+  const TH={
+    masuk:`<th class="no-col">No</th><th style="min-width:140px">Nomor Surat</th><th style="min-width:90px">Tanggal</th><th style="min-width:130px">Asal Surat</th><th style="min-width:180px">Perihal</th><th style="min-width:75px">Status</th><th style="min-width:70px">File</th><th style="width:36px"></th>`,
+    keluar:`<th class="no-col">No</th><th style="min-width:150px">Nomor Surat</th><th style="min-width:90px">Tanggal</th><th style="min-width:140px">Tujuan</th><th style="min-width:200px">Perihal</th><th style="min-width:70px">File</th><th style="width:36px"></th>`,
+    sk:`<th class="no-col">No</th><th style="min-width:160px">Nomor SK</th><th style="min-width:90px">Tanggal</th><th style="min-width:220px">Perihal</th><th style="min-width:130px">Tentang</th><th style="min-width:70px">File</th><th style="width:36px"></th>`,
+    mou:`<th class="no-col">No</th><th style="min-width:150px">Nomor MOU</th><th style="min-width:90px">Tanggal</th><th style="min-width:160px">Pihak</th><th style="min-width:200px">Perihal</th><th style="min-width:90px">Berlaku</th><th style="min-width:70px">File</th><th style="width:36px"></th>`,
+  };
+
+  function fileCell(link){
+    return link
+      ?`<a class="link-a" href="${link}" target="_blank"><i class="ti ti-external-link" style="font-size:13px"></i>Buka</a>`
+      :`<span style="color:#ccc;font-size:12px">—</span>`;
+  }
+
+  function rowHtml(r,i){
+    const no=`<td class="no-col">${(pg-1)*PER+i+1}</td>`;
+    const del=`<td><button class="del-btn" onclick="delRow('${sec}',${r.id})" title="Hapus"><i class="ti ti-trash"></i></button></td>`;
+    if(sec==='masuk') return no+
+      `<td><span class="cell-clip" style="max-width:130px" title="${r.nomor}">${r.nomor}</span></td>`+
+      `<td style="white-space:nowrap">${fmt(r.tanggal)}</td>`+
+      `<td><span class="cell-clip" style="max-width:120px">${r.asal}</span></td>`+
+      `<td><span class="cell-clip" style="max-width:180px" title="${r.perihal}">${r.perihal}</span></td>`+
+      `<td><span class="badge ${r.status==='Baru'?'b-baru':r.status==='Diproses'?'b-proses':'b-selesai'}">${r.status}</span></td>`+
+      `<td>${fileCell(r.link)}</td>`+del;
+    if(sec==='keluar') return no+
+      `<td><span class="cell-clip" style="max-width:140px">${r.nomor}</span></td>`+
+      `<td style="white-space:nowrap">${fmt(r.tanggal)}</td>`+
+      `<td><span class="cell-clip" style="max-width:130px">${r.tujuan}</span></td>`+
+      `<td><span class="cell-clip" style="max-width:200px" title="${r.perihal}">${r.perihal}</span></td>`+
+      `<td>${fileCell(r.link)}</td>`+del;
+    if(sec==='sk') return no+
+      `<td><span class="cell-clip" style="max-width:150px">${r.nomor}</span></td>`+
+      `<td style="white-space:nowrap">${fmt(r.tanggal)}</td>`+
+      `<td><span class="cell-clip" style="max-width:220px" title="${r.perihal}">${r.perihal}</span></td>`+
+      `<td><span class="cell-clip" style="max-width:120px">${r.tentang}</span></td>`+
+      `<td>${fileCell(r.link)}</td>`+del;
+    return no+
+      `<td><span class="cell-clip" style="max-width:140px">${r.nomor}</span></td>`+
+      `<td style="white-space:nowrap">${fmt(r.tanggal)}</td>`+
+      `<td><span class="cell-clip" style="max-width:150px">${r.pihak}</span></td>`+
+      `<td><span class="cell-clip" style="max-width:200px" title="${r.perihal}">${r.perihal}</span></td>`+
+      `<td style="white-space:nowrap;font-size:12px">${r.berlaku||'—'}</td>`+
+      `<td>${fileCell(r.link)}</td>`+del;
+  }
+
+  const tbody=slice.length===0
+    ?`<tr class="empty-row"><td colspan="8"><i class="ti ti-inbox" style="font-size:28px;display:block;margin-bottom:6px"></i>Tidak ada data ditemukan</td></tr>`
+    :slice.map((r,i)=>`<tr>${rowHtml(r,i)}</tr>`).join('');
+
+  const pgHtml=Array.from({length:pages},(_,i)=>
+    `<button class="pg-btn${pg===i+1?' act':''}" onclick="pg=${i+1};render()">${i+1}</button>`
+  ).join('');
+
+  return`
+  ${banner}
+  ${statsHtml}
+  <div class="toolbar">
+    <div class="sw"><i class="ti ti-search"></i><input type="text" id="sq" value="${q}" placeholder="Cari nomor, perihal, asal..." oninput="q=this.value;pg=1;render()"></div>
+    ${filterHtml}
+    <button class="btn-add" onclick="openModal()"><i class="ti ti-plus"></i> Tambah</button>
+  </div>
+  <div class="tbl-card">
+    <div class="tbl-wrap">
+      <table><thead><tr>${TH[sec]}</tr></thead><tbody>${tbody}</tbody></table>
+    </div>
+    <div class="pg">
+      <span>${total>0?`Menampilkan ${(pg-1)*PER+1}–${Math.min(pg*PER,total)} dari ${total} data`:''}</span>
+      <div class="pg-btns">${pgHtml}</div>
+    </div>
+  </div>`;
+}
+
+function delRow(s,id){if(confirm('Hapus data ini?')){DB[s]=DB[s].filter(r=>r.id!==id);render()}}
+
+function openModal(){
+  const labels={masuk:'Surat Masuk',keluar:'Surat Keluar',sk:'Surat Keputusan',mou:'MOU'};
+  const fields={
+    masuk:`
+      <div class="fg"><label>Nomor Surat</label><input id="f1" type="text" placeholder="001/UN.06/TU/2025"></div>
+      <div class="fg"><label>Tanggal</label><input id="f2" type="date"></div>
+      <div class="fg"><label>Asal Surat</label><input id="f3" type="text" placeholder="Nama instansi pengirim"></div>
+      <div class="fg"><label>Perihal</label><textarea id="f4" placeholder="Isi perihal surat..."></textarea></div>
+      <div class="fg"><label>Status</label><select id="f5"><option>Baru</option><option>Diproses</option><option>Selesai</option></select></div>
+      <div class="fg"><label>Link File (Google Drive)</label><input id="f6" type="url" placeholder="https://drive.google.com/..."></div>`,
+    keluar:`
+      <div class="fg"><label>Nomor Surat</label><input id="f1" type="text" placeholder="001/FKIK/TU/I/2025"></div>
+      <div class="fg"><label>Tanggal</label><input id="f2" type="date"></div>
+      <div class="fg"><label>Tujuan</label><input id="f3" type="text" placeholder="Nama instansi/pejabat tujuan"></div>
+      <div class="fg"><label>Perihal</label><textarea id="f4" placeholder="Isi perihal surat..."></textarea></div>
+      <div class="fg"><label>Link File (Google Drive)</label><input id="f6" type="url" placeholder="https://drive.google.com/..."></div>`,
+    sk:`
+      <div class="fg"><label>Nomor SK</label><input id="f1" type="text" placeholder="SK-001/FKIK/I/2025"></div>
+      <div class="fg"><label>Tanggal</label><input id="f2" type="date"></div>
+      <div class="fg"><label>Perihal</label><textarea id="f4" placeholder="Isi perihal SK..."></textarea></div>
+      <div class="fg"><label>Tentang</label><input id="f3" type="text" placeholder="Ringkasan isi SK"></div>
+      <div class="fg"><label>Link File (Google Drive)</label><input id="f6" type="url" placeholder="https://drive.google.com/..."></div>`,
+    mou:`
+      <div class="fg"><label>Nomor MOU</label><input id="f1" type="text" placeholder="MOU-001/FKIK/2025"></div>
+      <div class="fg"><label>Tanggal</label><input id="f2" type="date"></div>
+      <div class="fg"><label>Pihak</label><input id="f3" type="text" placeholder="Nama instansi mitra"></div>
+      <div class="fg"><label>Perihal</label><textarea id="f4" placeholder="Isi perihal MOU..."></textarea></div>
+      <div class="fg"><label>Masa Berlaku</label><input id="f5b" type="text" placeholder="Contoh: 2025–2028"></div>
+      <div class="fg"><label>Link File (Google Drive)</label><input id="f6" type="url" placeholder="https://drive.google.com/..."></div>`,
+  };
+  document.getElementById('modal-body').innerHTML=`
+    <h3><i class="ti ${SEC_ICON[sec]}"></i>Tambah ${labels[sec]}</h3>
+    ${fields[sec]}
+    <div class="mf">
+      <button class="btn-cancel" onclick="closeModal()">Batal</button>
+      <button class="btn-save" onclick="saveData()">Simpan</button>
+    </div>`;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal(){document.getElementById('overlay').classList.remove('open')}
+
+function saveData(){
+  const v=id=>((document.getElementById(id)||{}).value||'').trim();
+  const f1=v('f1'),f2=v('f2'),f3=v('f3'),f4=v('f4'),f6=v('f6');
+  if(!f1||!f4){alert('Nomor surat dan perihal wajib diisi.');return}
+  const id=nextId[sec]++;
+  if(sec==='masuk'){const f5=v('f5')||'Baru';DB.masuk.unshift({id,nomor:f1,tanggal:f2,asal:f3,perihal:f4,status:f5,link:f6})}
+  else if(sec==='keluar'){DB.keluar.unshift({id,nomor:f1,tanggal:f2,tujuan:f3,perihal:f4,link:f6})}
+  else if(sec==='sk'){DB.sk.unshift({id,nomor:f1,tanggal:f2,perihal:f4,tentang:f3,link:f6})}
+  else{const fb=v('f5b');DB.mou.unshift({id,nomor:f1,tanggal:f2,pihak:f3,perihal:f4,berlaku:fb,link:f6})}
+  pg=1;closeModal();render();
+}
+
+document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal()});
+render();
+</script>
+</body>
+</html>
